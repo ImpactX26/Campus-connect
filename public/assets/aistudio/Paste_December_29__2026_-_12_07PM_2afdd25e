@@ -1,0 +1,1502 @@
+# CAMPUSCONNECT
+## ONE CAMPUS. ONE CONNECTED EXPERIENCE.
+
+### MASTER DEVELOPMENT PROMPT — GOOGLE AI STUDIO
+
+Act as a world-class product designer, senior full-stack engineer, UI/UX architect, Firebase specialist, AI engineer, GIS developer and interaction designer.
+
+Your task is to build a complete, functional, responsive, AI-powered smart campus ecosystem called **CampusConnect**.
+
+This is not a landing-page project.
+
+Build an actual working application with authentication, databases, role-based access, campus navigation, AI assistance, campus services, student resources, administrative controls and interactive experiences.
+
+The final product must be suitable for a college hackathon demonstration and capable of being configured for a real educational institution.
+
+---
+
+# 1. THE MOST IMPORTANT REQUIREMENT: UNIQUE DESIGN
+
+I do not want a typical AI-generated website.
+
+I do not want:
+- Generic dashboard templates.
+- Ordinary rectangular cards everywhere.
+- Repetitive layouts.
+- Excessive gradients.
+- Random animations.
+- Boring navigation menus.
+- Buttons that simply change pages.
+- A website that looks like a basic college ERP.
+
+I want a visually distinctive, premium, next-generation campus platform.
+
+### Design inspiration
+
+Combine the following design philosophies:
+
+- Apple: premium simplicity and attention to detail.
+- Linear: clean navigation and productivity-focused layouts.
+- Notion: intuitive organization.
+- Stripe: professional information hierarchy.
+- Arc Browser: distinctive navigation and interaction.
+- Modern 3D interfaces: immersive campus exploration.
+
+Do not directly copy these products. Create an original CampusConnect identity.
+
+### Brand identity
+
+Product: CampusConnect
+
+Tagline: One Campus. One Connected Experience.
+
+Primary palette:
+- Midnight navy: #101A30
+- Deep blue: #2457E6
+- Electric blue: #477BFF
+- Soft white: #F8FAFD
+- Slate: #64748B
+- Border: #E6EAF1
+
+Use a carefully controlled accent palette for different campus categories.
+
+Typography:
+- Inter or a similarly clean modern typeface.
+- Strong typography hierarchy.
+- Comfortable reading sizes.
+- Clear distinction between headings, descriptions and metadata.
+
+Use consistent spacing, refined shadows, subtle borders and carefully designed iconography.
+
+### Unique visual identity
+
+Create a distinctive interface with:
+
+1. A premium collapsible sidebar.
+2. Floating contextual action panels.
+3. Beautiful search overlays.
+4. Interactive location visualisations.
+5. Subtle background depth.
+6. Smooth page transitions.
+7. Sophisticated loading animations.
+8. Custom empty states.
+9. Interactive status indicators.
+10. A consistent icon and illustration system.
+
+The interface should feel designed, not assembled from default components.
+
+---
+
+# 2. THE SATISFYING INTERACTION SYSTEM
+
+THIS IS ONE OF THE HIGHEST PRIORITIES.
+
+Every interaction should feel responsive, intentional and satisfying.
+
+Do not implement animation just for decoration.
+
+### Button interactions
+
+Every button must have:
+
+- Smooth hover transition.
+- Slight visual elevation on hover.
+- Subtle scale-down effect on press.
+- Clear active state.
+- Immediate interaction feedback.
+- Loading state when processing.
+- Success or error feedback when completed.
+
+Suggested interaction timing:
+- Hover: 120–180 ms.
+- Button press: 80–120 ms.
+- Drawer opening: 250–350 ms.
+- Modal opening: 200–300 ms.
+- Page transitions: 250–400 ms.
+
+### Microinteractions
+
+Implement:
+
+- Sidebar items with smooth active indicators.
+- Animated notification badges.
+- Search suggestions appearing smoothly.
+- Dropdown menus with subtle movement.
+- Smooth checkbox animations.
+- Interactive toggles.
+- Progress indicators.
+- Animated booking confirmation.
+- File upload progress.
+- Skeleton loading states.
+- Smooth tab switching.
+- Toast notifications.
+- Contextual tooltips.
+- Expandable information panels.
+- Animated map markers.
+- Subtle navigation feedback.
+
+### Special interaction details
+
+When a user:
+
+- Clicks a building: highlight the building and smoothly open its information panel.
+- Searches for a location: show live suggestions and relevant categories.
+- Books a room: display a satisfying booking confirmation.
+- Uploads a document: show upload progress and completion.
+- Marks a notification as read: animate its state change.
+- Changes a setting: immediately reflect the updated state.
+- Completes a task: show a clear success animation.
+- Opens the AI assistant: use a smooth floating-panel transition.
+- Switches floors: animate the floor transition.
+- Starts navigation: transition into a dedicated navigation interface.
+
+Avoid unnecessary animations that slow down common tasks.
+
+Respect reduced-motion accessibility preferences.
+
+**IMPORTANT: Every visible interactive element must actually work. Never create decorative buttons that do nothing.**
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Lucide React
+- Framer Motion or Motion
+- React Hook Form
+- Zod
+- TanStack Query where appropriate
+
+3D:
+- Three.js
+- React Three Fiber
+- Drei
+
+Maps:
+- Google Maps JavaScript API
+- Google Routes API
+- SVG or Canvas for indoor maps
+- Dijkstra or A* for indoor routing
+
+Backend:
+- Node.js
+- TypeScript
+- Secure server-side API endpoints
+- Vercel-compatible serverless functions
+
+Database:
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Firestore Security Rules
+- Storage Security Rules
+
+AI:
+- Gemini through the official Google Gen AI SDK.
+- Server-side AI requests.
+- Structured responses.
+- Grounded campus information retrieval.
+
+Deployment:
+- GitHub
+- Vercel
+- Google AI Studio-compatible development workflow.
+
+Use currently supported package versions and APIs.
+
+Keep the architecture modular and maintainable.
+
+---
+
+# 4. USER ROLES AND AUTHENTICATION
+
+Create five primary user experiences.
+
+1. Visitor / Parent
+2. Student
+3. Faculty
+4. Staff
+5. Administrator
+
+Support additional permission levels:
+
+- Maintenance Staff
+- Library Staff
+- Floor In-charge
+- Department Head
+- Lab In-charge
+- Security Officer
+- Safety Officer
+- Super Administrator
+
+### Authentication
+
+Create:
+
+- Login page.
+- Registration page.
+- Forgot password.
+- Email verification.
+- Google sign-in where configured.
+- Role-based redirects.
+- Profile management.
+- Logout.
+- Protected routes.
+
+Visitors should be able to explore public campus information without registration.
+
+Authenticated users should only access features authorised for their roles.
+
+Never allow users to grant themselves administrative privileges.
+
+Create secure administrator role assignment.
+
+### Login UI
+
+Make the login experience distinctive.
+
+Include:
+- CampusConnect branding.
+- Clean split-screen layout.
+- Premium campus illustration or visual.
+- Minimal form design.
+- Smooth input focus animations.
+- Password visibility toggle.
+- Clear authentication feedback.
+
+---
+
+# 5. MAIN APPLICATION SHELL
+
+Create a reusable application layout.
+
+### Sidebar
+
+Include:
+
+- Overview
+- Campus Explorer
+- AI Assistant
+- Academic Library
+- Lost & Found
+- Marketplace
+- Bookings
+- Student Services
+- Timetable
+- Events
+- Announcements
+- Transport & Parking
+- Feedback
+- Profile
+- Settings
+
+Display only relevant navigation items based on the user's role.
+
+Make the sidebar collapsible.
+
+Use animated active indicators.
+
+### Top navigation
+
+Include:
+
+- Global search.
+- Campus selector.
+- Notifications.
+- AI assistant shortcut.
+- User profile.
+- Theme selector.
+
+### Mobile experience
+
+Do not simply shrink the desktop interface.
+
+Create a proper mobile navigation system with:
+
+- Bottom navigation.
+- Mobile search.
+- Full-screen map experience.
+- Responsive drawers.
+- Touch-friendly controls.
+- Mobile-optimised forms.
+
+---
+
+# 6. DASHBOARDS
+
+Create different dashboards for every role.
+
+### Student dashboard
+
+Display:
+
+- Personalised greeting.
+- Today's timetable.
+- Upcoming classes.
+- Quick campus search.
+- Recently accessed resources.
+- Upcoming events.
+- Pending bookings.
+- Latest announcements.
+- Lost and found updates.
+- AI assistant shortcut.
+- Campus navigation shortcut.
+
+### Faculty dashboard
+
+Display:
+
+- Today's teaching schedule.
+- Assigned classrooms.
+- Student resource uploads.
+- Pending booking requests.
+- Announcements.
+- Department updates.
+- Faculty resource drive.
+- Student feedback overview.
+
+### Staff dashboard
+
+Display:
+
+- Assigned tasks.
+- Maintenance requests.
+- Service requests.
+- Equipment borrowing.
+- Work status.
+- Notifications.
+
+### Administrator dashboard
+
+Display:
+
+- Total registered users.
+- Students.
+- Faculty.
+- Staff.
+- Buildings.
+- Departments.
+- Active bookings.
+- Pending maintenance requests.
+- Campus announcements.
+- Emergency incidents.
+- Resource usage.
+- Campus activity analytics.
+
+Use meaningful charts and operational insights.
+
+Do not overload dashboards with unnecessary statistics.
+
+---
+
+# 7. CAMPUS EXPLORER — THE MAIN VISUAL EXPERIENCE
+
+This should be one of the most impressive features.
+
+Create an interactive campus exploration interface inspired by modern airport, museum and theme-park navigation systems.
+
+### 2D campus map
+
+Show:
+
+- Academic blocks.
+- Administrative buildings.
+- Library.
+- Laboratories.
+- Auditorium.
+- Canteen.
+- Parking.
+- Main entrance.
+- Security.
+- Gardens.
+- Emergency facilities.
+- Walkways.
+
+Allow users to:
+
+- Zoom.
+- Pan.
+- Search.
+- Select buildings.
+- View building information.
+- Filter by category.
+- View facilities.
+- Select destinations.
+- View walking routes.
+- Switch between indoor and outdoor navigation.
+
+### 3D campus explorer
+
+Use Three.js to create actual interactive 3D representations.
+
+Allow:
+
+- Rotate.
+- Zoom.
+- Pan.
+- Select buildings.
+- Highlight selected buildings.
+- View building information.
+- Open indoor floor maps.
+- Return to top-down view.
+
+Generate the 3D layout from the same campus database as the 2D map.
+
+### Demo campus
+
+If actual campus coordinates and layouts are unavailable, create a clearly labelled DEMO campus.
+
+Do not claim fictional coordinates or buildings represent a real institution.
+
+---
+
+# 8. DYNAMIC CAMPUS ADMINISTRATION
+
+The administrator must be able to configure the complete campus without changing source code.
+
+Build a Campus Setup Wizard.
+
+Include:
+
+### College profile
+
+- College name.
+- Logo.
+- Address.
+- Coordinates.
+- Website.
+- Contact information.
+- Operating hours.
+- Campus entrances.
+
+### Building management
+
+- Add building.
+- Edit building.
+- Delete or deactivate.
+- Assign in-charge.
+- Upload images.
+- Configure location.
+
+### Floor management
+
+- Add unlimited floors.
+- Rename floors.
+- Set floor order.
+- Upload floor plans.
+- Assign floor in-charge.
+
+### Department management
+
+- Department name.
+- Department code.
+- HOD.
+- Associated building.
+- Faculty.
+- Subjects.
+- Semesters.
+
+### Room and facility management
+
+Support:
+
+- Classrooms.
+- Laboratories.
+- Library.
+- Study rooms.
+- Discussion rooms.
+- Seminar halls.
+- Auditorium.
+- Offices.
+- Accounts.
+- Admission.
+- Examination cell.
+- Placement office.
+- Canteen.
+- Reception.
+- Washrooms.
+- Parking.
+- Custom facilities.
+
+### Service directory
+
+Allow the administrator to configure:
+
+- Admission.
+- Accounts.
+- Fee counter.
+- Scholarship office.
+- Examination office.
+- Placement office.
+- Principal's office.
+- HOD offices.
+- Student support.
+- Transport office.
+- Certificate section.
+
+Every service should have its location, timings, contact information, required documents and responsible staff.
+
+### Bulk data import
+
+Support CSV and validated JSON imports.
+
+Provide downloadable templates.
+
+Show validation errors before importing.
+
+---
+
+# 9. INDOOR NAVIGATION
+
+Create an interactive indoor navigation system.
+
+Support:
+
+- Different buildings.
+- Different floor counts.
+- Uploaded floor plans.
+- Room locations.
+- Corridors.
+- Stairs.
+- Elevators.
+- Entrances.
+- Exits.
+- Emergency resources.
+
+Build an indoor route graph.
+
+Use Dijkstra or A*.
+
+Allow users to select:
+
+- Starting point.
+- Destination.
+- Shortest route.
+- Accessible route.
+- Avoid stairs.
+- Prefer elevators.
+
+Display actual configured route distances.
+
+Never invent route distances.
+
+### Indoor positioning
+
+Implement QR checkpoint positioning.
+
+Allow administrators to generate QR codes for:
+
+- Buildings.
+- Floors.
+- Corridors.
+- Facilities.
+
+Users can scan checkpoints to update their indoor location.
+
+Clearly distinguish QR-based positioning from actual continuous indoor GPS tracking.
+
+---
+
+# 10. OUTDOOR NAVIGATION
+
+Integrate Google Maps.
+
+Implement:
+
+- Current location.
+- Destination search.
+- Walking routes.
+- Distance.
+- Estimated travel duration.
+- Route instructions.
+- Route alternatives where available.
+- Live location updates.
+- Recalculation when deviating from the route.
+
+Use the Google Routes API through a protected backend.
+
+Never expose server-side API keys.
+
+Request location permission properly.
+
+Display clear error messages when location or routing services are unavailable.
+
+---
+
+# 11. AI CAMPUS ASSISTANT
+
+This should be a central feature of CampusConnect.
+
+Create a floating AI assistant accessible from all main pages.
+
+Name: CampusConnect AI.
+
+### Interface
+
+Build a premium conversational interface.
+
+Include:
+
+- Floating assistant button.
+- Expandable chat panel.
+- Conversation history.
+- Suggested questions.
+- Typing indicator.
+- Message timestamps.
+- Clear conversation.
+- Copy response.
+- Responsive mobile interface.
+
+### Capabilities
+
+Students can ask:
+
+- Where is the library?
+- Where is my next class?
+- How do I reach the placement office?
+- What documents are required for a scholarship application?
+- Where can I find previous-year question papers?
+- Is a study room available?
+- Where is the nearest washroom?
+- How do I report a maintenance problem?
+- What events are happening this week?
+
+The assistant must retrieve information from actual campus records.
+
+It should provide contextual links and actions.
+
+Example:
+
+User: Where is the library?
+
+AI: The library is in the configured Library Building. Would you like directions?
+
+Provide an actual navigation action.
+
+### AI restrictions
+
+- Never invent campus information.
+- Never fabricate booking availability.
+- Never claim to have completed an action without backend confirmation.
+- Respect user permissions.
+- Protect private records.
+- Ask for confirmation before consequential actions.
+
+---
+
+# 12. UNIVERSAL CAMPUS SEARCH
+
+Create a powerful global search experience.
+
+Allow searching for:
+
+- Buildings.
+- Rooms.
+- Departments.
+- Faculty.
+- Students, subject to permissions.
+- Facilities.
+- Services.
+- Events.
+- Documents.
+- Question papers.
+- Announcements.
+- Marketplace listings.
+
+Use keyboard shortcut Ctrl/Cmd + K.
+
+Create a beautiful search overlay.
+
+Include:
+
+- Instant suggestions.
+- Search categories.
+- Recent searches.
+- Keyboard navigation.
+- Highlighted matches.
+- Contextual results.
+
+Selecting a result should open the correct page, resource or navigation destination.
+
+---
+
+# 13. ACADEMIC LIBRARY
+
+Create a digital academic resource repository.
+
+Include:
+
+- Notes.
+- Textbooks and permitted study materials.
+- Previous-year question papers.
+- Lab manuals.
+- Assignments.
+- Presentations.
+- Faculty resources.
+
+Organise resources by:
+
+- Department.
+- Semester.
+- Subject.
+- Resource type.
+- Academic year.
+
+Features:
+
+- Upload.
+- Download.
+- Preview.
+- Search.
+- Filter.
+- Bookmark.
+- Report incorrect content.
+- Access permissions.
+
+Use Firebase Storage for file storage.
+
+---
+
+# 14. LOST AND FOUND
+
+Build a functional lost-and-found system.
+
+Users can:
+
+- Report a lost item.
+- Report a found item.
+- Upload photographs.
+- Enter item descriptions.
+- Select location.
+- Enter date.
+- Search reported items.
+- Contact the responsible staff.
+
+Create ownership verification.
+
+Do not reveal sensitive claimant information publicly.
+
+Include claim status:
+
+- Reported.
+- Under review.
+- Claim submitted.
+- Verified.
+- Returned.
+- Closed.
+
+---
+
+# 15. STUDENT MARKETPLACE
+
+Create a department-wise campus marketplace.
+
+Students can list:
+
+- Used textbooks.
+- Engineering calculators.
+- Stationery.
+- Lab equipment.
+- Hostel essentials.
+- Electronics.
+- Other permitted student items.
+
+Include:
+
+- Product photographs.
+- Description.
+- Price.
+- Department.
+- Seller information.
+- Search.
+- Filters.
+- Save listing.
+- Contact seller.
+- Mark as sold.
+- Report listing.
+
+Implement secure user-to-user contact.
+
+Do not create fake transactions or payment confirmations.
+
+---
+
+# 16. BOOKING MANAGEMENT
+
+Create a common booking engine.
+
+Support:
+
+- Classrooms.
+- Laboratories.
+- Seminar halls.
+- Study rooms.
+- Discussion rooms.
+- Library private rooms.
+
+Features:
+
+- Calendar.
+- Available time slots.
+- Booking requests.
+- Approval workflows.
+- Cancellation.
+- Booking history.
+- Conflict prevention.
+- Notifications.
+
+Show real-time availability based on database records.
+
+Never allow overlapping confirmed bookings.
+
+---
+
+# 17. SMART MAINTENANCE MANAGEMENT
+
+Users can report:
+
+- Broken equipment.
+- Electrical issues.
+- Water problems.
+- Furniture damage.
+- Cleaning requirements.
+- Internet connectivity problems.
+- Laboratory issues.
+
+Create:
+
+- Request form.
+- Photograph uploads.
+- Location selection.
+- Priority.
+- Assignment to staff.
+- Status tracking.
+- Comments.
+- Resolution details.
+
+Statuses:
+
+- Submitted.
+- Assigned.
+- In progress.
+- Resolved.
+- Closed.
+
+Staff should have a dedicated task dashboard.
+
+---
+
+# 18. EMERGENCY AND CAMPUS SAFETY
+
+Create an emergency resource locator.
+
+Show:
+
+- First aid.
+- Medical room.
+- Security.
+- Emergency exits.
+- Fire extinguishers.
+- Assembly points.
+- Emergency contacts.
+
+Create a critical incident reporting workflow.
+
+Support:
+
+- Incident category.
+- Location.
+- Description.
+- Image upload.
+- Priority.
+- Reporting status.
+- Authorised staff response.
+
+Use permission-controlled access.
+
+Emergency actions must have clear confirmation and must never simulate real emergency dispatch without an actual configured integration.
+
+---
+
+# 19. FEEDBACK AND STUDENT SERVICES
+
+Create an anonymous feedback system.
+
+Include:
+
+- Academic feedback.
+- Infrastructure feedback.
+- Faculty feedback.
+- Canteen feedback.
+- Campus facilities.
+- General suggestions.
+
+Protect anonymity.
+
+Create an administrative feedback analysis panel with category summaries.
+
+Also provide:
+
+- Student document requests.
+- Certificate-related information.
+- Scholarship information.
+- Service directory.
+- Student support requests.
+
+---
+
+# 20. VISITOR APPOINTMENTS AND VIRTUAL QUEUES
+
+Create visitor appointment management.
+
+Visitors can:
+
+- Select department.
+- Select service.
+- Request appointment.
+- Select available slots.
+- Enter necessary information.
+- Receive confirmation.
+
+Create a virtual queue system.
+
+Display:
+
+- Queue number.
+- Current serving number.
+- Estimated wait where supported by actual queue data.
+- Service counter.
+- Queue status.
+
+Allow staff to manage queues.
+
+---
+
+# 21. EQUIPMENT BORROWING
+
+Create an equipment management module.
+
+Support:
+
+- Equipment catalogue.
+- Availability.
+- Borrow requests.
+- Approval.
+- Issue date.
+- Expected return date.
+- Return confirmation.
+- Damage reporting.
+- Borrowing history.
+
+Examples:
+
+- Projectors.
+- Laboratory equipment.
+- Cables.
+- Development boards.
+- Cameras.
+- Other configurable equipment.
+
+---
+
+# 22. TIMETABLE AND ANNOUNCEMENTS
+
+### Timetable
+
+Display:
+
+- Daily schedule.
+- Weekly schedule.
+- Subject.
+- Faculty.
+- Classroom.
+- Time.
+- Department.
+
+Create calendar-style visualisation.
+
+### Announcements
+
+Support:
+
+- College-wide announcements.
+- Department announcements.
+- Class announcements.
+- Emergency announcements.
+- Event announcements.
+
+Allow administrators and authorised faculty to publish updates.
+
+Implement read/unread status.
+
+---
+
+# 23. EVENTS, TRANSPORT AND PARKING
+
+### Events
+
+Create:
+
+- Event listing.
+- Event details.
+- Date and time.
+- Venue.
+- Organiser.
+- Registration.
+- Capacity.
+- Registration status.
+- Event reminders.
+
+### Transport
+
+Display configurable transport information:
+
+- Bus routes.
+- Stops.
+- Timings.
+- Transport contacts.
+
+### Parking
+
+Display:
+
+- Parking locations.
+- Parking categories.
+- Capacity where configured.
+- Availability when connected to actual data.
+
+Do not invent live parking availability.
+
+---
+
+# 24. NOTIFICATION CENTRE
+
+Create a central notification system.
+
+Support notifications for:
+
+- Bookings.
+- Announcements.
+- Events.
+- Maintenance.
+- Lost and found.
+- Equipment.
+- Appointments.
+- Emergency alerts.
+
+Include:
+
+- Read/unread.
+- Mark all as read.
+- Category filters.
+- Notification preferences.
+- Notification history.
+
+Use realtime Firestore listeners where appropriate.
+
+---
+
+# 25. ADMIN ANALYTICS AND CAMPUS OPERATIONS
+
+Build an advanced administrator portal.
+
+Include:
+
+- User management.
+- Role management.
+- Building management.
+- Department management.
+- Floor management.
+- Facility management.
+- Resource management.
+- Booking management.
+- Maintenance management.
+- Event management.
+- Notification management.
+- Safety management.
+- Campus configuration.
+
+### Analytics
+
+Display meaningful visualisations:
+
+- User activity.
+- Resource downloads.
+- Booking utilisation.
+- Maintenance status.
+- Event registrations.
+- Department activity.
+- Service request trends.
+
+Use real database information.
+
+Clearly label demo statistics.
+
+---
+
+# 26. DATABASE ARCHITECTURE
+
+Use Firestore with a structured, scalable data model.
+
+Create collections for:
+
+- users
+- roles
+- colleges
+- buildings
+- floors
+- departments
+- rooms
+- facilities
+- services
+- navigationNodes
+- navigationEdges
+- resources
+- announcements
+- events
+- bookings
+- marketplaceListings
+- lostFoundItems
+- maintenanceRequests
+- feedback
+- appointments
+- queues
+- equipment
+- equipmentLoans
+- notifications
+- incidents
+- auditLogs
+
+Implement:
+
+- Secure Firestore rules.
+- Secure Storage rules.
+- Role-based permissions.
+- Data validation.
+- Proper timestamps.
+- Created-by tracking.
+- Updated-by tracking.
+- Audit history for administrative changes.
+
+Use Firestore transactions where concurrent updates require atomicity.
+
+---
+
+# 27. DEMO DATA AND FIRST-RUN EXPERIENCE
+
+The application must be demonstrable immediately after development.
+
+Create a clearly labelled sample college environment.
+
+Populate it with:
+
+- Sample buildings.
+- Sample floors.
+- Sample departments.
+- Sample classrooms.
+- Sample laboratories.
+- Sample facilities.
+- Sample resources.
+- Sample announcements.
+- Sample events.
+- Sample bookings.
+
+Create realistic sample content without claiming it is real institutional information.
+
+Provide a demo-mode experience.
+
+Create a first-run setup wizard.
+
+If Firebase is not configured, display a clear setup screen and use a separate local demo-data adapter.
+
+Do not silently pretend local demo data is connected to Firebase.
+
+Make the transition from demo mode to real Firebase straightforward.
+
+---
+
+# 28. PERFORMANCE AND ACCESSIBILITY
+
+Ensure:
+
+- Responsive layouts.
+- Fast loading.
+- Lazy-loaded pages.
+- Optimised 3D rendering.
+- Image optimisation.
+- Proper error boundaries.
+- Form validation.
+- Keyboard accessibility.
+- Screen-reader labels.
+- Accessible contrast.
+- Reduced-motion support.
+- Mobile performance.
+
+Provide meaningful loading, error and empty states.
+
+Do not use unnecessary animations that affect performance.
+
+---
+
+# 29. PROJECT STRUCTURE
+
+Organise the project professionally.
+
+Use:
+
+src/
+  app/
+  components/
+  layouts/
+  pages/
+  modules/
+  contexts/
+  hooks/
+  services/
+  firebase/
+  maps/
+  navigation/
+  three/
+  schemas/
+  types/
+  styles/
+
+api/
+  ai/
+  maps/
+  navigation/
+  notifications/
+
+public/
+  assets/
+  icons/
+  demo-campus/
+  floor-plans/
+  sample-data/
+
+scripts/
+  seed-demo/
+  setup-admin/
+
+tests/
+  unit/
+  integration/
+  e2e/
+
+Also include:
+
+- firestore.rules
+- storage.rules
+- firestore.indexes.json
+- vercel.json
+- .env.example
+- README.md
+- package.json
+- vite.config.ts
+- tsconfig.json
+
+Never put the entire application inside one React component.
+
+---
+
+# 30. DEPLOYMENT AND CONFIGURATION
+
+Prepare the project for GitHub and Vercel deployment.
+
+Provide:
+
+- Production build configuration.
+- Environment variable documentation.
+- Firebase setup instructions.
+- Gemini API configuration.
+- Google Maps API configuration.
+- Firestore rules.
+- Storage rules.
+- Database index configuration.
+- Vercel deployment configuration.
+- GitHub export compatibility.
+
+Never hardcode secret API keys.
+
+Never expose private credentials in frontend source code.
+
+Create a detailed README explaining how to:
+
+1. Install dependencies.
+2. Configure Firebase.
+3. Configure Gemini.
+4. Configure Google Maps.
+5. Run locally.
+6. Seed demo data.
+7. Create the initial administrator.
+8. Build production output.
+9. Push to GitHub.
+10. Deploy on Vercel.
+
+---
+
+# 31. FINAL QUALITY CONTROL
+
+Before declaring the project complete, test the application.
+
+### Functional testing
+
+Verify:
+
+- Authentication.
+- Role permissions.
+- Navigation.
+- Search.
+- AI assistant.
+- Database operations.
+- File uploads.
+- Bookings.
+- Booking conflicts.
+- Marketplace.
+- Lost and found.
+- Maintenance.
+- Notifications.
+- Admin configuration.
+- Campus maps.
+- Responsive behaviour.
+
+### Interaction testing
+
+Test every visible button, menu, link, dropdown, toggle, tab, modal and form.
+
+No dead controls.
+
+No fake success messages.
+
+No broken routes.
+
+No empty placeholder pages presented as finished modules.
+
+### Visual testing
+
+Check:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+- Dark mode.
+- Light mode.
+- Loading states.
+- Empty states.
+- Error states.
+
+---
+
+# 32. DEVELOPMENT EXECUTION STRATEGY
+
+Do not attempt to generate a huge application as one unstructured component.
+
+Build systematically.
+
+**PHASE 1 — FOUNDATION**
+- Project architecture.
+- Design system.
+- Authentication.
+- Role management.
+- Responsive application shell.
+- Database integration.
+
+**PHASE 2 — CORE EXPERIENCE**
+- Dashboards.
+- Global search.
+- Campus Explorer.
+- 2D map.
+- 3D campus.
+- AI assistant.
+
+**PHASE 3 — CAMPUS SERVICES**
+- Academic Library.
+- Lost and Found.
+- Marketplace.
+- Bookings.
+- Maintenance.
+- Feedback.
+- Equipment borrowing.
+
+**PHASE 4 — OPERATIONS**
+- Timetable.
+- Announcements.
+- Events.
+- Transport.
+- Parking.
+- Visitor appointments.
+- Virtual queues.
+- Notifications.
+
+**PHASE 5 — ADVANCED FEATURES**
+- Indoor navigation.
+- Outdoor navigation.
+- Floor plan editor.
+- QR positioning.
+- Emergency management.
+- Admin analytics.
+
+**PHASE 6 — QUALITY AND DEPLOYMENT**
+- Testing.
+- Performance optimisation.
+- Security review.
+- Responsive refinement.
+- GitHub preparation.
+- Vercel deployment.
+
+At every phase:
+
+1. Implement the actual feature.
+2. Connect it to the appropriate data layer.
+3. Test its functionality.
+4. Refine its interface.
+5. Verify responsive behaviour.
+6. Continue to the next phase.
+
+Do not replace unfinished functionality with static mockups.
+
+If a third-party integration requires API credentials, implement its proper configuration flow and clearly identify what needs to be configured.
+
+---
+
+# FINAL DESIGN DIRECTIVE
+
+I want CampusConnect to look and feel like a product that a professional technology company has spent months designing.
+
+The website should have its own identity.
+
+Prioritise:
+
+1. Uniqueness.
+2. Premium visual design.
+3. Satisfying microinteractions.
+4. Functional features.
+5. Intuitive navigation.
+6. Reliable data management.
+7. Mobile responsiveness.
+8. Security.
+9. Performance.
+
+Every interaction should communicate that the system is responsive and carefully designed.
+
+Every page should feel connected to the same product.
+
+Every user should immediately understand where they are, what they can do and what happens when they interact with something.
+
+**DO NOT STOP AFTER CREATING THE LANDING PAGE.**
+
+Build the actual CampusConnect application.
+
+Start with the complete project architecture and design system, then implement the application phase by phase.
+
+The final outcome must be a functional, premium, AI-powered smart campus platform that is ready for a serious hackathon demonstration and prepared for real-world deployment.
+
+# END OF MASTER PROMPT

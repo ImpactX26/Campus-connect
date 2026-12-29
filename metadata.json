@@ -1,0 +1,6 @@
+{
+  "name": "CampusConnect",
+  "description": "One Campus. One Connected Experience. Sleek, AI-powered smart campus ecosystem with interactive 2D/3D exploration, indoor Dijkstra navigation, real-time room booking, and unified student services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

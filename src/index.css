@@ -1,0 +1,589 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #000000;
+  --color-navy-900: #09090B;
+  --color-navy-850: #111114;
+  --color-navy-800: #18181B;
+  --color-navy-700: #27272A;
+  --color-brand-deep: #09090B;
+  --color-brand-electric: #FFFFFF;
+  --color-soft-white: #F4F4F5;
+  --color-border-light: #D4D4D8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f4f4f5;
+    color: #09090b;
+    overflow-x: hidden;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #09090b;
+  }
+
+  .dark button, .dark a, .dark select, .dark input, .dark textarea {
+    outline-color: #ffffff;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom high-contrast scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(9, 9, 11, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(9, 9, 11, 0.6);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.52);
+}
+
+/* =====================================================================
+ * HIGH-CONTRAST MONOCHROME 3D SPATIAL DESIGN SYSTEM
+ * Pure obsidian, brushed graphite, titanium, and crisp white slabs
+ * with zero blue or pale washed-out colors for maximum legibility.
+ * ===================================================================== */
+
+.spatial-stage {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.spatial-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Primary 3D elevated floating slab */
+.spatial-slab {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 244, 245, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #d4d4d8;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(9, 9, 11, 0.08),
+    0 3px 0 rgba(9, 9, 11, 0.14),
+    0 14px 32px -14px rgba(0, 0, 0, 0.22);
+  transition:
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .spatial-slab {
+  background: linear-gradient(160deg, rgba(24, 24, 27, 0.9) 0%, rgba(12, 12, 14, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 3px 0 #000000,
+    0 16px 36px -14px rgba(0, 0, 0, 0.92);
+}
+
+/* Interactive Z-lift slab */
+.spatial-slab-interactive:hover {
+  border-color: #09090b;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 5px 0 #18181b,
+    0 22px 44px -16px rgba(0, 0, 0, 0.28);
+}
+
+.dark .spatial-slab-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 5px 0 #000000,
+    0 24px 52px -18px rgba(0, 0, 0, 0.95);
+}
+
+/* Hero slab with deep architectural bezel */
+.spatial-hero-slab {
+  background: linear-gradient(145deg, #111114 0%, #050507 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+    0 5px 0 #000000,
+    0 28px 60px -18px rgba(0, 0, 0, 0.55);
+}
+
+.dark .spatial-hero-slab {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.85),
+    0 6px 0 #000000,
+    0 30px 70px -18px rgba(0, 0, 0, 0.95);
+}
+
+/* Floating navigation rail (sidebar & top bar) */
+.spatial-rail {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 244, 245, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #d4d4d8;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 rgba(9, 9, 11, 0.14),
+    0 16px 40px -18px rgba(0, 0, 0, 0.2);
+}
+
+.dark .spatial-rail {
+  background: linear-gradient(165deg, rgba(20, 20, 22, 0.92) 0%, rgba(10, 10, 12, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 3px 0 #000000,
+    0 20px 46px -18px rgba(0, 0, 0, 0.95);
+}
+
+/* Tactile 3D extruded primary button (Jet Black in Light, Pure White in Dark) */
+.spatial-btn-primary {
+  background: linear-gradient(180deg, #27272a 0%, #09090b 65%, #000000 100%);
+  border: 1px solid #000000;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 3px 0 #000000,
+    0 10px 20px -8px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background 140ms ease;
+}
+
+.spatial-btn-primary:hover {
+  background: linear-gradient(180deg, #3f3f46 0%, #18181b 70%, #09090b 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 #000000,
+    0 14px 26px -8px rgba(0, 0, 0, 0.55);
+}
+
+.spatial-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 1px 0 #000000;
+}
+
+.dark .spatial-btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f4f5 60%, #e4e4e7 100%);
+  border: 1px solid #ffffff;
+  color: #09090b;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 #a1a1aa,
+    0 10px 22px -8px rgba(0, 0, 0, 0.75);
+}
+
+.dark .spatial-btn-primary:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, #f4f4f5 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 0 #a1a1aa,
+    0 14px 28px -8px rgba(0, 0, 0, 0.85);
+}
+
+.dark .spatial-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.18),
+    0 1px 0 #a1a1aa;
+}
+
+/* Tactile 3D extruded secondary glass button (high contrast on hero & dark surfaces) */
+.spatial-btn-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.1) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 3px 0 rgba(0, 0, 0, 0.65),
+    0 10px 22px -10px rgba(0, 0, 0, 0.6);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background 140ms ease;
+}
+
+.spatial-btn-glass:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.16) 100%);
+}
+
+.spatial-btn-glass:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* 3D Extruded Monochrome Brand Emblem */
+.spatial-emblem-3d {
+  background: linear-gradient(145deg, #27272a 0%, #09090b 60%, #000000 100%);
+  border: 1px solid #000000;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 0 #000000,
+    0 8px 18px -6px rgba(0, 0, 0, 0.45);
+}
+
+.dark .spatial-emblem-3d {
+  background: linear-gradient(145deg, #ffffff 0%, #f4f4f5 60%, #d4d4d8 100%);
+  border: 1px solid #ffffff;
+  color: #09090b;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 0 #71717a,
+    0 8px 18px -6px rgba(0, 0, 0, 0.75);
+}
+
+/* Extruded 3D monochrome icon housing */
+.spatial-icon-3d {
+  background: linear-gradient(145deg, #f4f4f5 0%, #e4e4e7 100%);
+  border: 1px solid #a1a1aa;
+  color: #09090b;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 0 #a1a1aa,
+    0 6px 14px -8px rgba(0, 0, 0, 0.22);
+}
+
+.dark .spatial-icon-3d {
+  background: linear-gradient(145deg, #27272a 0%, #18181b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 0 #000000,
+    0 8px 16px -8px rgba(0, 0, 0, 0.75);
+}
+
+/* CSS 3D receding architectural floor fallback (liteMode / WebGL unavailable) */
+.spatial-grid-floor {
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  bottom: -28%;
+  height: 78%;
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(520px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 25%, #000 0%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 25%, #000 0%, transparent 82%);
+}
+
+.dark .spatial-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+}
+
+/* Subtle architectural dot grid for map/canvas surfaces */
+.campus-dot-grid {
+  background-image: radial-gradient(circle, rgba(9, 9, 11, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .campus-dot-grid {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* =====================================================================
+ * MONOCHROME BUBBLE INTERACTION EFFECTS
+ * Pure black, silver, and white glass bubble rings and micro-droplets
+ * spawned on every button click. Zero blue or pastel tints.
+ * ===================================================================== */
+
+.bubble-burst-ring {
+  position: fixed;
+  width: 58px;
+  height: 58px;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bubble-burst-dark {
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 0 12px rgba(255, 255, 255, 0.38),
+    0 0 16px rgba(255, 255, 255, 0.24);
+}
+
+.bubble-burst-light {
+  border: 2px solid rgba(9, 9, 11, 0.85);
+  box-shadow:
+    inset 0 0 10px rgba(9, 9, 11, 0.16),
+    0 0 12px rgba(9, 9, 11, 0.14);
+}
+
+.bubble-burst-core {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bubble-burst-core-dark {
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 55%, transparent 78%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.bubble-burst-core-light {
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(9, 9, 11, 0.14) 58%, transparent 80%);
+  border: 1px solid rgba(9, 9, 11, 0.4);
+}
+
+.bubble-satellite {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bubble-satellite-dark {
+  border: 1.5px solid #ffffff;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.15) 68%);
+}
+
+.bubble-satellite-light {
+  border: 1.5px solid #09090b;
+  background: radial-gradient(circle at 35% 30%, #ffffff, rgba(9, 9, 11, 0.25) 72%);
+}
+
+.bubble-pop-sphere {
+  position: fixed;
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.bubble-pop-sphere-dark {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.34) 18%, rgba(255, 255, 255, 0.08) 54%, rgba(255, 255, 255, 0.22) 86%, transparent 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 6px 14px rgba(255, 255, 255, 0.42),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.38),
+    0 0 22px rgba(255, 255, 255, 0.32);
+}
+
+.bubble-pop-sphere-light {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.55) 24%, rgba(9, 9, 11, 0.06) 62%, rgba(9, 9, 11, 0.24) 88%, transparent 100%);
+  border: 1.5px solid rgba(9, 9, 11, 0.78);
+  box-shadow:
+    inset 0 6px 12px rgba(255, 255, 255, 0.92),
+    inset 0 -6px 12px rgba(9, 9, 11, 0.16),
+    0 0 18px rgba(9, 9, 11, 0.18);
+}
+
+/* Glossy rounded 3D bubble rim applied to popped features, modals & drawers */
+.bubble-feature-shell {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 14px rgba(9, 9, 11, 0.14),
+    0 24px 60px -16px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(9, 9, 11, 0.12);
+}
+
+.dark .bubble-feature-shell {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -2px 18px rgba(255, 255, 255, 0.06),
+    0 28px 72px -16px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+/* Smooth buoyant feel on buttons */
+button {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =====================================================================
+ * MONOCHROME ARROW-APPROACH & MAGNETIC CURSOR MOTION
+ * Pure black, silver, and white glass aura that follows the mouse arrow,
+ * morphs into a gliding frame around approached options, and trails tiny
+ * fading bubble pearls while dragging. Zero blue or pastel tints.
+ * ===================================================================== */
+
+.cursor-magnet-frame {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: left, top, width, height, border-radius, opacity;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cursor-magnet-dark {
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08), transparent 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+.cursor-magnet-dark[data-locked='near'] {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 24px rgba(255, 255, 255, 0.18);
+}
+
+.cursor-magnet-dark[data-locked='hover'] {
+  border-color: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 60%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 0 28px rgba(255, 255, 255, 0.24);
+}
+
+.cursor-magnet-light {
+  border: 1.5px solid rgba(9, 9, 11, 0.38);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5), transparent 74%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 0 14px rgba(9, 9, 11, 0.09);
+}
+
+.cursor-magnet-light[data-locked='near'] {
+  border-color: rgba(9, 9, 11, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 0 18px rgba(9, 9, 11, 0.14);
+}
+
+.cursor-magnet-light[data-locked='hover'] {
+  border-color: rgba(9, 9, 11, 0.88);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.28) 0%, rgba(9, 9, 11, 0.04) 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 22px rgba(9, 9, 11, 0.18);
+}
+
+.cursor-aura-dot {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: none;
+  will-change: left, top, opacity, transform;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+}
+
+.cursor-aura-dot[data-hover='true'] {
+  transform: translate(-50%, -50%) scale(0.15);
+}
+
+.cursor-aura-dot-dark {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+}
+
+.cursor-aura-dot-light {
+  background: rgba(9, 9, 11, 0.65);
+  box-shadow: 0 0 6px rgba(9, 9, 11, 0.25);
+}
+
+.cursor-aura-glow {
+  position: fixed;
+  width: 240px;
+  height: 240px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: left, top, opacity;
+}
+
+.cursor-aura-glow-dark {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 38%, transparent 72%);
+}
+
+.cursor-aura-glow-light {
+  background: radial-gradient(circle, rgba(9, 9, 11, 0.065) 0%, rgba(9, 9, 11, 0.02) 38%, transparent 72%);
+}
+
+.cursor-trail-pearl {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.cursor-trail-dark {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.1) 70%);
+}
+
+.cursor-trail-light {
+  border: 1px solid rgba(9, 9, 11, 0.72);
+  background: radial-gradient(circle at 35% 30%, #ffffff, rgba(9, 9, 11, 0.22) 72%);
+}
+
+/* Smooth magnetic return & subtle highlight when arrow approaches an option */
+[data-cursor-prox] {
+  will-change: translate;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
